@@ -63,6 +63,8 @@ label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
 .gallery figure{background:var(--card);border-radius:8px;overflow:hidden}
 .gallery img{display:block;width:100%;height:auto}
 .gallery figcaption{padding:10px 14px;color:var(--muted);font-size:.95rem}
+.reviews blockquote{font-size:1.05rem}
+.reviews figcaption{margin-top:12px;color:var(--rust2);font-weight:700}
 .social{display:flex;gap:18px;margin-top:16px}
 .social a,.link{color:var(--rust2);font-weight:700;text-decoration:underline}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rust2);outline-offset:2px}
@@ -138,11 +140,22 @@ body{padding-bottom:54px}
 <figure><img src="photos/green-bonnet-reflections.jpg" alt="Green bonnet with clear reflections of the trees above" width="1200" height="900" loading="lazy"><figcaption>Bonnet reflections</figcaption></figure>
 <figure><img src="photos/snow-foam-peugeot.jpg" alt="Peugeot covered in snow foam on a driveway" width="1200" height="900" loading="lazy"><figcaption>Another one under the foam</figcaption></figure>
 </div>
+</div>
+</section>
+
+<section id="reviews" class="alt">
+<div class="wrap">
+<h2>Reviews</h2>
+<p class="lead">What customers say about us on Facebook.</p>
+<div class="grid reviews">
+<figure class="card"><blockquote>Took my car to Alex as it was awful and been neglected for some time🤦‍♂️ It looked better than the day it left the showroom when I picked it up! He absolutely transformed it! ⭐⭐⭐⭐⭐</blockquote><figcaption>Joe</figcaption></figure>
+<figure class="card"><blockquote>Alex polished my bumper after I had it painted, it looks great. Will ask him back to do the whole car soon!</blockquote><figcaption>Katie</figcaption></figure>
+</div>
 <p style="margin-top:28px"><a class="btn ghost" href="https://www.facebook.com/share/1MMGJ6vduY/" target="_blank" rel="noopener">Read our reviews on Facebook</a></p>
 </div>
 </section>
 
-<section id="how" class="alt">
+<section id="how">
 <div class="wrap">
 <h2>How it works</h2>
 <div class="grid steps" style="margin-top:30px">
@@ -154,7 +167,7 @@ body{padding-bottom:54px}
 </div>
 </section>
 
-<section>
+<section class="alt">
 <div class="wrap">
 <h2>Why Rust and Raccoon</h2>
 <div class="grid" style="margin-top:30px">
@@ -165,7 +178,7 @@ body{padding-bottom:54px}
 </div>
 </section>
 
-<section id="faq" class="faq alt">
+<section id="faq" class="faq">
 <div class="wrap">
 <h2>FAQ</h2>
 <div style="margin-top:30px">
@@ -177,7 +190,7 @@ body{padding-bottom:54px}
 </div>
 </section>
 
-<section id="quote">
+<section id="quote" class="alt">
 <div class="wrap contact">
 <div>
 <h2>Get a quote</h2>
