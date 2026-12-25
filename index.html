@@ -58,6 +58,8 @@ input,select,textarea{width:100%;padding:13px;border-radius:6px;border:1px solid
 footer{background:#1a1a1a;padding:30px 0;text-align:center;color:var(--muted);font-size:.9rem}
 .callbar{display:none}
 section{scroll-margin-top:64px}
+label[hidden]{display:none!important}
+select:disabled{opacity:.6}
 label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .gallery figure{background:var(--card);border-radius:8px;overflow:hidden}
@@ -204,7 +206,9 @@ body{padding-bottom:54px}
 <p style="margin:8px 0 18px">Fill this in, then choose WhatsApp or email. Your message opens ready to send.</p>
 <form id="quoteform">
 <label>Your name<input name="name" autocomplete="name" required></label>
-<label>Car make and model<input name="car" required></label>
+<label>Make<select name="make" required><option value="">Choose a make</option></select></label>
+<label id="modelrow">Model<select name="model" required disabled><option value="">Choose a make first</option></select></label>
+<label id="otherrow" hidden><span id="othertext">Type your model</span><input name="other"></label>
 <label>Postcode<input name="postcode" autocomplete="postal-code" required></label>
 <label>Service<select name="service"><option>Not sure, please advise</option><option>Exterior Wash</option><option>Interior Valet</option><option>Full Valet</option><option>Machine Polish</option><option>Ceramic Coating</option><option>Wax and Sealant</option><option>Upholstery and Leather</option><option>Engine Bay and Extras</option><option>Vans and Fleets</option></select></label>
 <label>Anything else? (optional)<textarea name="notes" rows="3"></textarea></label>
@@ -227,11 +231,12 @@ body{padding-bottom:54px}
 </footer>
 
 <a class="callbar" href="tel:+447777137101">Tap to call 07777 137101</a>
+<script src="cars.js"></script>
 <script>
 document.getElementById('quoteform').addEventListener('submit',function(e){
 e.preventDefault();
 var f=new FormData(this),notes=f.get('notes').trim();
-var m="Hi, I'd like a quote please.\n\nName: "+f.get('name')+"\nCar: "+f.get('car')+"\nPostcode: "+f.get('postcode')+"\nService: "+f.get('service')+(notes?"\nNotes: "+notes:"");
+var m="Hi, I'd like a quote please.\n\nName: "+f.get('name')+"\nCar: "+quoteCar()+"\nPostcode: "+f.get('postcode')+"\nService: "+f.get('service')+(notes?"\nNotes: "+notes:"");
 if(e.submitter&&e.submitter.value==='email')location.href='mailto:rustandraccoondetailing@gmail.com?subject=Quote%20request&body='+encodeURIComponent(m.replace(/\n/g,'\r\n'));
 else location.href='https://wa.me/447777137101?text='+encodeURIComponent(m);
 });
