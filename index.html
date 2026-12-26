@@ -45,6 +45,8 @@ h2::after{content:"";display:block;width:60px;height:4px;background:var(--rust);
 .card p,.card li{color:var(--muted);font-size:.95rem}
 .card ul{margin-left:18px}
 .price{color:var(--rust2);font-weight:700;margin-top:10px}
+#prices .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+@media(min-width:701px){#prices .grid{grid-template-columns:1fr 1fr}}
 .prices{list-style:none;margin:14px 0 0!important}
 .prices li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #555;color:var(--text)!important;font-size:1rem!important}
 .prices strong{color:var(--rust2);white-space:nowrap}
@@ -121,14 +123,14 @@ body{padding-bottom:54px}
 <h2>Services</h2>
 <p class="lead">From a quick refresh to a full showroom detail. Not sure what your car needs? Ask and we'll point you right.</p>
 <div class="grid">
-<div class="card"><h3>Exterior Wash</h3><p>Safe hand wash, wheels and arches cleaned, tyres dressed, windows finished streak free.</p><div class="price">From £40</div></div>
+<div class="card"><h3>Exterior Wash</h3><p>Safe hand wash, wheels and arches cleaned, tyres dressed, windows finished streak free. Spray-on protective coating included.</p><div class="price">From £40</div></div>
 <div class="card"><h3>Interior Valet</h3><p>Full vacuum, dashboard and trim cleaned, door shuts, glass, mats and boot done.</p><div class="price">From £40</div></div>
-<div class="card"><h3>Full Valet</h3><p>The complete inside and out package. Our most popular choice.</p><div class="price">From £75</div></div>
+<div class="card"><h3>Full Valet</h3><p>The complete inside and out package, with a spray-on protective coating included. Our most popular choice.</p><div class="price">From £75</div></div>
 <div class="card"><h3>Machine Polish</h3><p>Remove swirls, light scratches and dullness to bring back real depth and gloss.</p><div class="price">Price upon quote</div></div>
-<div class="card"><h3>Ceramic Coating</h3><p>Long lasting protection with serious gloss and easy cleaning for years.</p><div class="price">Price on request</div></div>
-<div class="card"><h3>Wax and Sealant</h3><p>Protection that keeps the water beading and the shine lasting.</p><div class="price">Price on request</div></div>
-<div class="card"><h3>Upholstery and Leather</h3><p>Deep cleaning for fabric seats, carpets and stains, plus leather clean and condition.</p><div class="price">Price on request</div></div>
-<div class="card"><h3>Engine Bay and Extras</h3><p>Engine bay clean, headlight restoration, pet hair removal, odour treatment and more.</p><div class="price">Price on request</div></div>
+<div class="card"><h3>Ceramic Coating</h3><p>Long lasting protection with serious gloss and easy cleaning for years. An upgrade on our included spray-on coating.</p><div class="price">Price upon quote</div></div>
+<div class="card"><h3>Wax and Sealant</h3><p>Protection that keeps the water beading and the shine lasting. Ask us about the options.</p><div class="price">Price upon quote</div></div>
+<div class="card"><h3>Upholstery and Leather</h3><p>Deep cleaning for fabric seats, carpets and stains, plus leather clean and condition. We assess the work needed when we arrive.</p><div class="price">Quote upon arrival</div></div>
+<div class="card"><h3>Engine Bay and Extras</h3><p>Engine bay clean, headlight restoration, pet hair removal, odour treatment and more.</p><div class="price">Engine bay £30 on top of any other service. Other extras on request</div></div>
 <div class="card"><h3>Vans and Fleets</h3><p>Cars, vans and business vehicles. Regular contracts available for fleets.</p><div class="price">Vans at larger vehicle prices. Fleets on request</div></div>
 </div>
 </div>
@@ -145,6 +147,8 @@ body{padding-bottom:54px}
 <ul class="prices"><li>Exterior wash <strong>from £55</strong></li><li>Interior valet <strong>from £55</strong></li><li>Full valet <strong>from £90</strong></li><li>Machine polish <strong>price upon quote</strong></li></ul></div>
 <div class="card"><h3>Regulars' offer</h3><p>Book your next full valet within six weeks and pay less.</p>
 <ul class="prices"><li>Small and medium cars <strong>from £65</strong></li><li>Larger vehicles <strong>from £80</strong></li></ul></div>
+<div class="card"><h3>Extras and coatings</h3><p>Every exterior wash and full valet includes a spray-on coating.</p>
+<ul class="prices"><li>Engine bay clean, added to any other service <strong>+£30</strong></li><li>Leather and upholstery <strong>quote upon arrival</strong></li><li>Other coatings <strong>price upon quote</strong></li></ul></div>
 </div>
 </div>
 </section>
