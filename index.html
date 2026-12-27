@@ -70,6 +70,17 @@ label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
 .gallery figure{background:var(--card);border-radius:8px;overflow:hidden}
 .gallery img{display:block;width:100%;height:auto}
 .gallery figcaption{padding:10px 14px;color:var(--muted);font-size:.95rem}
+.gallery img[role=button]{cursor:zoom-in}
+.gallery img:focus-visible{outline:3px solid var(--rust2);outline-offset:-3px}
+#viewer{border:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#111;color:var(--text)}
+#viewer[open]{display:flex;flex-direction:column}
+#stage{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain}
+#stage img{display:block;margin:auto;flex:none;max-width:100%;max-height:100%;cursor:zoom-in}
+#stage.zoomed img{max-width:none;max-height:none;cursor:zoom-out}
+#viewer .bar{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg2)}
+#viewer .bar p{flex:1;text-align:center;font-size:.95rem;line-height:1.35}
+#viewer .bar small{display:block;color:var(--muted);font-size:.85rem}
+#viewer .bar button{min-width:46px;min-height:46px;padding:0 12px;border:1px solid #666;border-radius:6px;background:transparent;color:var(--text);font:inherit;cursor:pointer}
 .reviews blockquote{font-size:1.05rem}
 .reviews figcaption{margin-top:12px;color:var(--rust2);font-weight:700}
 .social{display:flex;gap:18px;margin-top:16px}
@@ -255,6 +266,10 @@ body{padding-bottom:54px}
 </footer>
 
 <a class="callbar" href="tel:+447777137101">Tap to call 07777 137101</a>
+<dialog id="viewer" aria-label="Photo viewer">
+<div id="stage"><img id="big" alt=""></div>
+<div class="bar"><button type="button" id="vprev" aria-label="Previous photo">&lsaquo;</button><p><span id="vcap" aria-live="polite"></span><small id="vtip"></small></p><button type="button" id="vnext" aria-label="Next photo">&rsaquo;</button><button type="button" id="vclose">Close</button></div>
+</dialog>
 <script src="cars.js"></script>
 <script>
 document.getElementById('quoteform').addEventListener('submit',function(e){
@@ -264,6 +279,34 @@ var m="Hi, I'd like a quote please.\n\nName: "+f.get('name')+"\nCar: "+quoteCar(
 if(e.submitter&&e.submitter.value==='email')location.href='mailto:rustandraccoondetailing@gmail.com?subject=Quote%20request&body='+encodeURIComponent(m.replace(/\n/g,'\r\n'));
 else location.href='https://wa.me/447777137101?text='+encodeURIComponent(m);
 });
+</script>
+<script>
+// Our work: tap a photo to open it full screen, tap again to zoom in.
+(function(){
+var $=function(i){return document.getElementById(i)},v=$('viewer'),stage=$('stage'),big=$('big'),pics=[].slice.call(document.querySelectorAll('.gallery img')),at=0;
+if(!v.showModal)return;
+function zoom(on,x,y){
+stage.classList.remove('zoomed');big.style.width='';$('vtip').textContent=on?'Drag to look around, tap to zoom out':'Tap the photo to zoom in';
+if(!on)return;
+var r=big.getBoundingClientRect(),fx=(x-r.left)/r.width,fy=(y-r.top)/r.height,w=r.width*2.5;
+stage.classList.add('zoomed');big.style.width=w+'px';
+stage.scrollLeft=fx*w-stage.clientWidth/2;stage.scrollTop=fy*w*r.height/r.width-stage.clientHeight/2;
+}
+function show(n){
+at=(n+pics.length)%pics.length;big.src=pics[at].src;big.alt=pics[at].alt;
+$('vcap').textContent=pics[at].closest('figure').querySelector('figcaption').textContent;zoom(false);
+}
+function open(n){show(n);v.showModal();document.documentElement.style.overflow='hidden';$('vclose').focus()}
+pics.forEach(function(p,n){
+p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label','Enlarge photo: '+p.alt);
+p.addEventListener('click',function(){open(n)});
+p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}});
+});
+stage.addEventListener('click',function(e){if(e.target===big)zoom(!stage.classList.contains('zoomed'),e.clientX,e.clientY);else v.close()});
+$('vprev').onclick=function(){show(at-1)};$('vnext').onclick=function(){show(at+1)};$('vclose').onclick=function(){v.close()};
+v.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+v.addEventListener('close',function(){document.documentElement.style.overflow='';zoom(false);pics[at].focus({preventScroll:true})});
+})();
 </script>
 </body>
 </html>
